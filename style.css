@@ -1,0 +1,530 @@
+@import url("https://fonts.googleapis.com/css?family=Roboto:400,300,500");
+@import url("https://fonts.googleapis.com/css?family=Anonymous+Pro");
+
+:root {
+    --light-button-off: #026a81;
+    --light-button-on: #7fffd4 ;
+    --dark-button-off:#800000;
+    --dark-button-on:#ff0000;
+    --bg-page: #f5f5f5;
+    /* very light grey */
+    --bg-header: #1a1a1a;
+    /* almost black */
+    --bg-surface: #ffffff;
+    /* white */
+    --bg-content: #f0f0f0;
+    /* soft light grey */
+
+    --bg-nav: #ffffff;
+    --bg-nav-open: #e6e6e6;
+    --bg-nav-hover: #4d4d4d;
+    /* medium grey */
+    --bg-nav-active: #2b2b2b;
+    /* dark grey */
+
+    --text-main: #121212;
+    /* near black */
+    --text-soft: #4a4a4a;
+    /* medium grey */
+    --text-inverse: #ffffff;
+
+    --icon-main: #444444;
+    --icon-accent: #999999;
+
+    --border-soft: #cccccc;
+
+    --accent-primary: #4d4d4d;
+    --accent-secondary: #2b2b2b;
+    --accent-turquoise: #888888;
+    --accent-lilac: #b3b3b3;
+    --accent-light: #f5f5f5;
+
+    --nav-radius-collapsed: 0px;
+    --nav-radius-expanded: 100px;
+    --nav-center-y: 120px;
+    --transition-fast: 0.25s ease;
+}
+
+body:has(#lightToggle:checked) {
+    --bg-page: #f6e6d9;
+    --bg-header: #212d51;
+    --bg-surface: #ffffff;
+    --bg-content: #fef4ec;
+    --bg-nav: #ffffff;
+    --bg-nav-open: #eef1f3;
+    --bg-nav-hover: #7564b2;
+    --bg-nav-active: #31485a;
+    --text-main: #212d51;
+    --text-soft: #414f62;
+    --text-inverse: #ffffff;
+    --icon-main: #7564b2;
+    --icon-accent: #20d2c0;
+    --border-soft: #d6c0bc;
+    --accent-primary: #7564b2;
+    --accent-secondary: #31485a;
+    --accent-turquoise: #20d2c0;
+    --accent-lilac: #bd8fb1;
+    --accent-light: #f6e6d9;
+
+}
+
+body:has(#darkToggle:checked) {
+--bg-page:           #000000;   /* absolute black */
+--bg-header:         #0d0002;   /* black with deep crimson hint */
+--bg-surface:        #141414;   /* clear grey contrast panel */
+--bg-content:        #1f1f1f;   /* lighter panel for depth */
+--bg-nav:            #141414;
+--bg-nav-open:       #1f1f1f;
+
+--bg-nav-hover:      #ff1a1a;   /* bright Sith red */
+--bg-nav-active:     #b30000;   /* darker pressed red */
+
+--text-main:         #ffffff;   /* pure white for max readability */
+--text-soft:         #ff4d4d;   /* soft bright red for secondary text */
+--text-inverse:      #000000;
+
+--icon-main:         #ff3333;   /* vivid red */
+--icon-accent:       #ff6666;   /* slightly brighter red */
+
+--border-soft:       #2a2a2a;   /* visible on black */
+
+--accent-primary:    #ff0000;   /* true Sith red */
+--accent-secondary:  #b30000;   /* deep blood red */
+--accent-turquoise:  #ff3333;   /* replaced with red family */
+--accent-lilac:      #ff6666;   /* red-lilac highlight */
+--accent-light:      #2a2a2a;   /* soft grey surface */
+
+}
+
+body {
+    margin: 0;
+    background: var(--bg-page);
+    padding: 0;
+    color: var(--text-main);
+    font-family: "Anonymous Pro", monospace;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+header {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: auto 300px;
+    background: var(--bg-header);
+    grid-template-areas:
+        ". headerTitle headerTitle headerTitle ."
+        "headerImgLeft lightsaber navBurger lightsaberDark headerImgRight";
+}
+
+.headerTitle {
+    grid-area: headerTitle;
+}
+
+.navBurger {
+    grid-area: navBurger;
+}
+
+.lightsaber {
+    grid-area: lightsaber;
+}
+
+.lightsaberDark {
+    grid-area: lightsaberDark;
+}
+
+.lightsaberWrapperDark {
+    grid-area: lightsaberDark;
+}
+
+.headerImgRight {
+    grid-area: headerImgRight;
+}
+
+.headerImgLeft {
+    grid-area: headerImgLeft;
+}
+
+.lightsaberWrapper {
+    grid-area: lightsaber;
+}
+
+
+.lightsaberWrapper,
+.lightsaberWrapperDark {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* or center if you prefer */
+    position: relative;
+}
+
+
+/* hide the radio visually but keep it functional */
+#darkToggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+/* red button overlay */
+.saberButtonDark {
+    position: absolute;
+    left: 50%;
+    top: 245px;       /* adjust this slightly up/down to match your hilt */
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    background: var(--dark-button-off);
+    
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(12, 0, 0, 0.6);
+        transition-property: background-color, box-shadow;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: ease, ease;
+    transition-delay: 0s, 0s;
+}
+
+/* pressed look */
+#darkToggle:checked + .saberButtonDark {
+    background: var(--dark-button-on);
+    box-shadow: 0 0 12px rgba(255, 73, 73, 0.8);
+}
+.lightsaberDark .saberBlade {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    transform: translate(20px, 206px) scaleY(0);
+    animation: none;
+}
+
+.headerTitle {
+    align-content: end;
+    justify-self: center;
+    margin: 0;
+    margin-top: 5px;
+    padding: 0;
+    padding-top: 10px;
+    color: var(--text-inverse);
+    font-weight: 700;
+}
+
+.headerImgLeft,
+.headerImgRight {
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    min-height: 120px;
+}
+
+.headerImgLeft {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: url("republicDuck.png");
+    padding-right: 10%;
+    padding-left: 10%;
+    overflow: hidden;
+    color: var(--text-inverse);
+}
+
+.headerImgRight {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: url("imperialDuck.png");
+    padding-right: 10%;
+    padding-left: 10%;
+    overflow: hidden;
+    color: var(--text-inverse);
+}
+
+
+
+/* hide input but allow toggle */
+#lightToggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* BUTTON STYLE FOR THE LIGHT SIDE */
+.saberButtonLight {
+    position: absolute;
+    left: 50%;
+    top: 245px; /* adjust vertically for your hilt */
+    transform: translateX(-50%);
+    width: 18px;
+    height: 18px;
+    background-color: var(--light-button-off); /* base red */
+
+    border-radius: 50%;
+    cursor: pointer;
+    
+
+    /* NON-SHORTHAND TRANSITIONS */
+    transition-property: background-color, box-shadow;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: ease, ease;
+    transition-delay: 0s, 0s;
+}
+
+/* pressed state */
+#lightToggle:checked + .saberButtonLight {
+    background-color: var(--light-button-on);
+    box-shadow: 0 0 12px rgba(138, 141, 141, 0.8);
+}
+
+
+
+
+
+svg {
+    height: 100%;
+}
+
+#lightToggle {
+    margin: 0;
+}
+
+.lightsaber,
+.lightsaberDark {
+    margin: 0 auto;
+    display: block;
+}
+
+.lightsaber {
+    width: 40px;
+    height: 300px;
+}
+
+.saberBlade {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    transform: translate(20px, 206px) scaleY(0);
+    animation: none;
+}
+
+#lightToggle:checked~.lightsaber .saberBlade {
+    animation: saberIgnite 1.3s linear forwards;
+}
+
+#darkToggle:checked~.lightsaber .saberBlade {
+    transform: translate(20px, 206px) scaleY(0);
+    animation: none;
+}
+
+#darkToggle:checked~.lightsaberDark .saberBlade {
+    animation: saberIgnite 1.3s linear forwards;
+}
+
+
+@keyframes saberIgnite {
+    from {
+        transform: translate(20px, 206px) scaleY(0.03);
+    }
+
+    to {
+        transform: translate(20px, 206px) scaleY(1);
+    }
+}
+
+.mainNav {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 320px;
+    min-height: 260px;
+}
+
+.mainNav:hover .navIcon,
+.mainNav:focus-within .navIcon {
+    transition: clip-path 0.75s ease-out;
+    background: var(--bg-nav-open);
+}
+
+.navIcon {
+    position: absolute;
+    top: calc(var(--nav-center-y) - 32px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(33, 45, 81, 0.25);
+    border: 1px solid var(--border-soft);
+    border-radius: 50%;
+    background: var(--bg-nav);
+    width: 64px;
+    height: 64px;
+}
+
+.navIcon div {
+    position: relative;
+    margin: 0 auto;
+}
+
+.navIcon div,
+.navIcon div::before,
+.navIcon div::after {
+    position: relative;
+    border-radius: 2px;
+    background: var(--icon-main);
+    width: 20px;
+    height: 2px;
+    content: "";
+}
+
+.navIcon div::before {
+    position: absolute;
+    top: -7px;
+    left: 0;
+}
+
+.navIcon div::after {
+    position: absolute;
+    top: 7px;
+    left: 0;
+}
+
+.navList {
+    --nav-radius: var(--nav-radius-collapsed);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    pointer-events: none;
+    list-style: none;
+}
+
+.mainNav:hover .navList,
+.mainNav:focus-within .navList {
+    --nav-radius: var(--nav-radius-expanded);
+    pointer-events: auto;
+}
+
+.navItem {
+    position: absolute;
+    top: var(--nav-center-y);
+    left: 50%;
+    transform:
+        translate(-50%, -50%) rotate(var(--angle)) translate(var(--nav-radius)) rotate(calc(var(--angle) * -1));
+    transform-origin: 0 0;
+    opacity: 0;
+    transition:
+        transform 0.55s cubic-bezier(0.25, 0.85, 0.35, 1.15),
+        opacity var(--transition-fast);
+}
+
+.mainNav:hover .navItem,
+.mainNav:focus-within .navItem {
+    opacity: 1;
+}
+
+.navItem:nth-child(1) {
+    --angle: -210deg;
+}
+
+.navItem:nth-child(2) {
+    --angle: -240deg;
+}
+
+.navItem:nth-child(3) {
+    --angle: -270deg;
+}
+
+.navItem:nth-child(4) {
+    --angle: -300deg;
+}
+
+.navItem:nth-child(5) {
+    --angle: -330deg;
+}
+
+.navLink {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    width: 32px;
+    height: 32px;
+    color: var(--text-main);
+    user-select: none;
+    text-align: center;
+    text-decoration: none;
+}
+
+.navLink:hover {
+    transform: translateY(-2px);
+    background-color: var(--bg-nav-hover);
+    color: var(--text-inverse);
+}
+
+.navLink:active {
+    transform: translateY(0);
+    background: var(--bg-nav-active);
+    color: var(--text-inverse);
+}
+
+.mainContent {
+    box-shadow: 0 10px 26px -18px rgba(33, 45, 81, 0.35);
+    border-radius: 12px;
+    background: var(--bg-content);
+    padding: 1.5rem;
+}
+
+.cursor {
+    position: relative;
+    transform: translateY(-50%);
+    margin: 0 auto;
+    border-right: 2px solid rgba(255, 255, 255, 0.75);
+    width: 24em;
+    overflow: hidden;
+    font-size: 30px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mainContent h2 {
+    display: flex;
+    max-width: max-content;
+}
+
+.typewriterAnimation {
+    animation:
+        typewriter 5s steps(50) 1s 1 normal both,
+        blinkingCursor 500ms steps(50) infinite normal;
+}
+
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blinkingCursor {
+    from {
+        border-right-color: rgba(5, 0, 0, 0.75);
+    }
+
+    to {
+        border-right-color: transparent;
+    }
+}
